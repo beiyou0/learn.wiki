@@ -182,3 +182,5 @@ root@kvm-014289:/opt/zookeeper/zookeeper-3.4.11/bin# ./kafka-topics.sh --create 
 `quit`  
 `^CProcessed a total of 4 messages`  
 
+7. Reference link
+https://www.cnblogs.com/luotianshuai/p/5206662.html
