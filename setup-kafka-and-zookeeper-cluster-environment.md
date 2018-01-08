@@ -1,10 +1,9 @@
 ## Setup kafka and zookeeper cluster environment
-
-Ubuntu 14.04
-3 Servers:  xcloud on openstack
-(1) 9.111.221.101  (10.0.16.88)
-(2) 9.111.221.106  (10.0.16.89)
-(3) 9.111.215.104  (10.0.16.92)
+### Environment
+Ubuntu 14.04 3 Servers on IBM xcloud on openstack  
+9.111.221.101  (10.0.16.88)  
+9.111.221.106  (10.0.16.89)  
+9.111.215.104  (10.0.16.92)  
 
 1. Install java 7
 sudo apt-get install default-jre
