@@ -9,9 +9,30 @@ Ubuntu 14.04 3 Servers on IBM xcloud on openstack
 1. Install java 7 on ubuntu  
 sudo apt-get install default-jre
 2. Install zookeeper  
-mkdir /opt/zookeeper  
+* define folder structure  
+mkdir /opt/zookeeper    
+mkdir /opt/zookeeper/zkdata  
+mkdir /opt/zookeeper/zkdatalog  
+* download zookeeper  
+cd /opt/zookeeper
 wget http://mirrors.shuosc.org/apache/zookeeper/zookeeper-3.4.11/zookeeper-3.4.11.tar.gz  
 tar -xvzf zookeeper-3.4.11.tar.gz  
+* modify zookeeper configuration file - zoo.cfg
+cd /opt/zookeeper/zookeeper-3.4.11/conf  
+cp zoo_sample.cfg zoo.cfg  
+`dataDir=/opt/zookeeper/zkdata`  
+`dataLogDir=/opt/zookeeper/zkdatalog`  
+`server.1=ip1:2888:3888`  
+`server.2=ip2:2888:3888`  
+`server.3=ip3:2888:3888`  
+* create myid file  
+`#server1`  
+`echo "1" > /opt/zookeeper/zkdata/myid`  
+`#server2`  
+`echo "2" > /opt/zookeeper/zkdata/myid`  
+`#server3`  
+`echo "3" > /opt/zookeeper/zkdata/myid`  
+
 
 Note: zookeeper official website https://zookeeper.apache.org/doc/current/zookeeperAdmin.html
 
