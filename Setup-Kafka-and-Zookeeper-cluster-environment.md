@@ -18,8 +18,9 @@ cd /opt/zookeeper
 wget http://mirrors.shuosc.org/apache/zookeeper/zookeeper-3.4.11/zookeeper-3.4.11.tar.gz  
 tar -xvzf zookeeper-3.4.11.tar.gz  
 * modify zookeeper configuration file - zoo.cfg
-cd /opt/zookeeper/zookeeper-3.4.11/conf  
-cp zoo_sample.cfg zoo.cfg  
+cd /opt/zookeeper/zookeeper-3.4.11/conf    
+cp zoo_sample.cfg zoo.cfg   
+vim zoo.cfg  
 `dataDir=/opt/zookeeper/zkdata`  
 `dataLogDir=/opt/zookeeper/zkdatalog`  
 `server.1=ip1:2888:3888`  
@@ -52,56 +53,51 @@ Note: zookeeper official website https://zookeeper.apache.org/doc/current/zookee
 
 
 ￼
-3. Install Kafka
-mkdir /opt/kafka
-cd /opt/kafka
+3. Install Kafka  
+* define folder structure  
+mkdir /opt/kafka  
+mkdir /opt/kafka/kafkalogs  
+* download kafka
+cd /opt/kafka  
 wget http://mirror.bit.edu.cn/apache/kafka/1.0.0/kafka_2.11-1.0.0.tgz
-tar -xvzf kafka_2.11-1.0.0.tgz
-mkdir /opt/kafka/kafkalogs
-
-
-Modify /opt/kafka/kafka_2.11-1.0.0/config/server.properties
-
-
-启动kafka
-cd /opt/kafka/kafka_2.11-1.0.0/bin
+tar -xvzf kafka_2.11-1.0.0.tgz  
+* modify kafka configuration file  
+cd /opt/kafka/kafka_2.11-1.0.0/config  
+vim server.properties   
+`broker.id=0  `  
+`zookeeper.connect=9.111.221.101:2181,9.111.221.106:2181,9.111.215.104:2181`  
+* start kafka server  
+cd /opt/kafka/kafka_2.11-1.0.0/bin  
 ./kafka-server-start.sh -daemon ../config/server.properties
 
-Met Issue:
-[2018-01-08 11:52:17,662] FATAL [KafkaServer id=0] Fatal error during KafkaServer startup. Prepare to shutdown (kafka.server.KafkaServer)
-kafka.common.KafkaException: Socket server failed to bind to 9.111.221.101:9092: Cannot assign requested address.
-        at kafka.network.Acceptor.openServerSocket(SocketServer.scala:331)
-        at kafka.network.Acceptor.<init>(SocketServer.scala:256)
-        at kafka.network.SocketServer$$anonfun$startup$1.apply(SocketServer.scala:97)
-        at kafka.network.SocketServer$$anonfun$startup$1.apply(SocketServer.scala:89)
-        at scala.collection.mutable.ResizableArray$class.foreach(ResizableArray.scala:59)
-        at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:48)
-        at kafka.network.SocketServer.startup(SocketServer.scala:89)
-        at kafka.server.KafkaServer.startup(KafkaServer.scala:229)
-        at kafka.server.KafkaServerStartable.startup(KafkaServerStartable.scala:38)
-        at kafka.Kafka$.main(Kafka.scala:92)
-        at kafka.Kafka.main(Kafka.scala)
-Caused by: java.net.BindException: Cannot assign requested address
-        at sun.nio.ch.Net.bind0(Native Method)
-        at sun.nio.ch.Net.bind(Net.java:463)
-        at sun.nio.ch.Net.bind(Net.java:455)
-        at sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:223)
-        at sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:74)
-        at sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:67)
-        at kafka.network.Acceptor.openServerSocket(SocketServer.scala:327)
+> **Met Issue**: when starting kafka, exception:
+> _[2018-01-08 11:52:17,662] FATAL [KafkaServer id=0] Fatal error during KafkaServer startup. Prepare to shutdown (kafka.server.KafkaServer)_
+> _kafka.common.KafkaException: Socket server failed to bind to 9.111.221.101:9092: Cannot assign requested address._
+>         _at kafka.network.Acceptor.openServerSocket(SocketServer.scala:331)_
+>         _at kafka.network.Acceptor.<init>(SocketServer.scala:256)_
+>         _at kafka.network.SocketServer$$anonfun$startup.apply(SocketServer.scala:97)_
+>         _at kafka.network.SocketServer$$anonfun$startup.apply(SocketServer.scala:89)_
+>         _at scala.collection.mutable.ResizableArray$class.foreach(ResizableArray.scala:59)_
+>         _at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:48)_
+>         _at kafka.network.SocketServer.startup(SocketServer.scala:89)_
+>         _at kafka.server.KafkaServer.startup(KafkaServer.scala:229)_
+>         _at kafka.server.KafkaServerStartable.startup(KafkaServerStartable.scala:38)_
+>         _at kafka.Kafka$.main(Kafka.scala:92)_
+>         _at kafka.Kafka.main(Kafka.scala)_
+> _Caused by: java.net.BindException: Cannot assign requested address_
+>         _at sun.nio.ch.Net.bind0(Native Method)_
+>         _at sun.nio.ch.Net.bind(Net.java:463)_
+>         _at sun.nio.ch.Net.bind(Net.java:455)_
+>         _at sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:223)_
+>         _at sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:74)_
+>         _at sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:67)_
+>         _at kafka.network.Acceptor.openServerSocket(SocketServer.scala:327)_
 
-
-Resolution:  leave this parameter uncomment, it will automatically get value from java class
-
-############################# Socket Server Settings #############################
-
-# The address the socket server listens on. It will get the value returned from
-# java.net.InetAddress.getCanonicalHostName() if not configured.
-#   FORMAT:
-#     listeners = listener_name://host_name:port
-#   EXAMPLE:
-#     listeners = PLAINTEXT://your.host.name:9092
-#listeners=PLAINTEXT://9.111.221.106:9092
+> **Resolution**:  Leave following parameter uncomment in server.properties file, it will automatically get value from java class.  
+> `# The address the socket server listens on. It will get the value returned from`  
+> `# java.net.InetAddress.getCanonicalHostName() if not configured.`  
+> `...`  
+> `#listeners=PLAINTEXT://9.111.221.106:9092`  
 
 
 4. Check Kafka from zookeeper
