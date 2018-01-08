@@ -5,6 +5,7 @@ Ubuntu 14.04 3 Servers on IBM xcloud on openstack
 9.111.221.106  (10.0.16.89)  
 9.111.215.104  (10.0.16.92)  
 
+### Steps  
 1. Install java 7
 sudo apt-get install default-jre
 
