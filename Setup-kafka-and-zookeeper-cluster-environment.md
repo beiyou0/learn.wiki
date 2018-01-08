@@ -6,25 +6,14 @@ Ubuntu 14.04 3 Servers on IBM xcloud on openstack
 9.111.215.104  (10.0.16.92)  
 
 ### Steps  
-1. Install java 7
+1. Install java 7 on ubuntu  
 sudo apt-get install default-jre
+2. Install zookeeper  
+mkdir /opt/zookeeper  
+wget http://mirrors.shuosc.org/apache/zookeeper/zookeeper-3.4.11/zookeeper-3.4.11.tar.gz  
+tar -xvzf zookeeper-3.4.11.tar.gz  
 
-
-2. Install zookeeper
-mkdir /opt/zookeeper
-wget http://mirrors.shuosc.org/apache/zookeeper/zookeeper-3.4.11/zookeeper-3.4.11.tar.gz
-tar -xvzf zookeeper-3.4.11.tar.gz
-
-root@kvm-014289:/opt/zookeeper# cd zookeeper-3.4.11/
-root@kvm-014289:/opt/zookeeper/zookeeper-3.4.11# ls
-bin        dist-maven       lib          README_packaging.txt  zookeeper-3.4.11.jar.asc
-build.xml  docs             LICENSE.txt  recipes               zookeeper-3.4.11.jar.md5
-conf       ivysettings.xml  NOTICE.txt   src                   zookeeper-3.4.11.jar.sha1
-contrib    ivy.xml          README.md    zookeeper-3.4.11.jar
-
-
-https://zookeeper.apache.org/doc/current/zookeeperAdmin.html 
-Zookeeper cluster setup
+Note: zookeeper official website https://zookeeper.apache.org/doc/current/zookeeperAdmin.html
 
 
 Met Issue: when starting zookeeper, exception:
