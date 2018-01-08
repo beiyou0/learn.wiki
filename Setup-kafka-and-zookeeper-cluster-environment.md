@@ -16,18 +16,16 @@ tar -xvzf zookeeper-3.4.11.tar.gz
 Note: zookeeper official website https://zookeeper.apache.org/doc/current/zookeeperAdmin.html
 
 > **Met Issue**: when starting zookeeper, exception:
-> ./zkServer.sh status Error contacting service. It is probably not running
-
-> Exceptions in zookeeper.out log:
-> 2018-01-05 15:06:36,471 [myid:1] - ERROR [/9.111.221.101:3888:QuorumCnxManager$Listener@760] - Exception while listening
-> java.net.BindException: Cannot assign requested address (Bind failed)
-> 	at java.net.PlainSocketImpl.socketBind(Native Method)
-> 	at java.net.AbstractPlainSocketImpl.bind(AbstractPlainSocketImpl.java:376)
-> 	at java.net.ServerSocket.bind(ServerSocket.java:376)
-> 	at java.net.ServerSocket.bind(ServerSocket.java:330)
-> 	at org.apache.zookeeper.server.quorum.QuorumCnxManager$Listener.run(QuorumCnxManager.java:739)
-> 2018-01-05 15:06:37,472 [myid:1] - INFO  [/9.111.221.101:3888:QuorumCnxManager$Listener@773] - Leaving listener
-> 2018-01-05 15:06:37,473 [myid:1] - ERROR [/9.111.221.101:3888:QuorumCnxManager$Listener@775] - As I'm leaving the listener thread, I won't be able to participate in leader election any longer: /9.111.221.101:3888
+> ./zkServer.sh status Error contacting service. It is probably not running. Exceptions in zookeeper.out log:  
+> _2018-01-05 15:06:36,471 [myid:1] - ERROR [/9.111.221.101:3888:QuorumCnxManager$Listener@760] - Exception while listening_
+> _java.net.BindException: Cannot assign requested address (Bind failed)_
+> 	_at java.net.PlainSocketImpl.socketBind(Native Method)_
+> 	_at java.net.AbstractPlainSocketImpl.bind(AbstractPlainSocketImpl.java:376)_
+> 	_at java.net.ServerSocket.bind(ServerSocket.java:376)_
+> 	_at java.net.ServerSocket.bind(ServerSocket.java:330)_
+> 	_at org.apache.zookeeper.server.quorum.QuorumCnxManager$Listener.run(QuorumCnxManager.java:739)_
+> _2018-01-05 15:06:37,472 [myid:1] - INFO  [/9.111.221.101:3888:QuorumCnxManager$Listener@773] - Leaving listener_
+> _2018-01-05 15:06:37,473 [myid:1] - ERROR [/9.111.221.101:3888:QuorumCnxManager$Listener@775] - As I'm leaving the listener thread, I won't be able to participate in leader election any longer: /9.111.221.101:3888_
 
 > **Resolution**:  Zookeeper error: Cannot open channel to X at election address
 > https://stackoverflow.com/questions/30940981/zookeeper-error-cannot-open-channel-to-x-at-election-address
