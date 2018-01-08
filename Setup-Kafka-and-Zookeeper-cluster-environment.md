@@ -100,89 +100,81 @@ cd /opt/kafka/kafka_2.11-1.0.0/bin
 > `#listeners=PLAINTEXT://9.111.221.106:9092`  
 
 
-4. Check Kafka from zookeeper
-root@kvm-014293:/opt/zookeeper/zookeeper-3.4.11/bin# ./zkCli.sh
-…
-[zk: localhost:2181(CONNECTED) 0] ls /
-[log_dir_event_notification, isr_change_notification, zookeeper, admin, consumers, cluster, config, latest_producer_id_block, controller, brokers, controller_epoch]
-[zk: localhost:2181(CONNECTED) 1]
-[zk: localhost:2181(CONNECTED) 1]
-[zk: localhost:2181(CONNECTED) 1] get /brokers/ids/0
-{"listener_security_protocol_map":{"PLAINTEXT":"PLAINTEXT"},"endpoints":["PLAINTEXT://kvm-014289:9092"],"jmx_port":-1,"host":"kvm-014289","timestamp":"1515383726634","port":9092,"version":4}
-cZxid = 0x100000020
-ctime = Mon Jan 08 11:55:26 CST 2018
-mZxid = 0x100000020
-mtime = Mon Jan 08 11:55:26 CST 2018
-pZxid = 0x100000020
-cversion = 0
-dataVersion = 0
-aclVersion = 0
-ephemeralOwner = 0x100007dac7d0002
-dataLength = 190
-numChildren = 0
-[zk: localhost:2181(CONNECTED) 2]
-[zk: localhost:2181(CONNECTED) 2] get /brokers/topics/aep/partitions/0
-null
-cZxid = 0x100000038
-ctime = Mon Jan 08 15:28:37 CST 2018
-mZxid = 0x100000038
-mtime = Mon Jan 08 15:28:37 CST 2018
-pZxid = 0x100000039
-cversion = 1
-dataVersion = 0
-aclVersion = 0
-ephemeralOwner = 0x0
-dataLength = 0
-numChildren = 1
-[zk: localhost:2181(CONNECTED) 3]
-[zk: localhost:2181(CONNECTED) 3] quit
+4. Check Kafka from zookeeper  
+root@kvm-014293:/opt/zookeeper/zookeeper-3.4.11/bin# ./zkCli.sh  
+[zk: localhost:2181(CONNECTED) 0] ls /  
+[log_dir_event_notification, isr_change_notification, zookeeper, admin, consumers, cluster, config, latest_producer_id_block, controller, brokers, controller_epoch]  
+[zk: localhost:2181(CONNECTED) 1]  
+[zk: localhost:2181(CONNECTED) 1]  
+[zk: localhost:2181(CONNECTED) 1] get /brokers/ids/0  
+{"listener_security_protocol_map":{"PLAINTEXT":"PLAINTEXT"},"endpoints":["PLAINTEXT://kvm-014289:9092"],"jmx_port":-1,"host":"kvm-014289","timestamp":"1515383726634","port":9092,"version":4}  
+cZxid = 0x100000020  
+ctime = Mon Jan 08 11:55:26 CST 2018  
+mZxid = 0x100000020  
+mtime = Mon Jan 08 11:55:26 CST 2018  
+pZxid = 0x100000020  
+cversion = 0  
+dataVersion = 0  
+aclVersion = 0  
+ephemeralOwner = 0x100007dac7d0002  
+dataLength = 190  
+numChildren = 0  
+[zk: localhost:2181(CONNECTED) 2]  
+[zk: localhost:2181(CONNECTED) 2] get /brokers/topics/aep/partitions/0  
+null  
+cZxid = 0x100000038  
+ctime = Mon Jan 08 15:28:37 CST 2018  
+mZxid = 0x100000038  
+mtime = Mon Jan 08 15:28:37 CST 2018  
+pZxid = 0x100000039  
+cversion = 1  
+dataVersion = 0  
+aclVersion = 0  
+ephemeralOwner = 0x0  
+dataLength = 0  
+numChildren = 1  
+[zk: localhost:2181(CONNECTED) 3]  
+[zk: localhost:2181(CONNECTED) 3] quit  
 Quitting...
-2018-01-08 15:41:43,123 [myid:] - INFO  [main:ZooKeeper@687] - Session: 0x100007dac7d000a closed
-2018-01-08 15:41:43,126 [myid:] - INFO  [main-EventThread:ClientCnxn$EventThread@520] - EventThread shut down for session: 0x100007dac7d000a
+2018-01-08 15:41:43,123 [myid:] - INFO  [main:ZooKeeper@687] - Session: 0x100007dac7d000a closed  
+2018-01-08 15:41:43,126 [myid:] - INFO  [main-EventThread:ClientCnxn$EventThread@520] - EventThread shut down for session: 0x100007dac7d000a  
 
 
-5. Create topics in kafka
-一共两个副本replica  一个分区partition
-(1) 创建
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --create --zookeeper 9.111.221.101:2181 --replication-factor 2 --partitions 1 --topic aep
-Created topic "aep".
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --create --zookeeper 9.111.221.101:2181 --replication-factor 2 --partitions 1 --topic idm
-Created topic "idm".
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin#
-
-(2) 列出描述
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --list --zookeeper localhost:2181
-aep
-idm
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin#
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --describe --zookeeper localhost:2181 --topic aep
+5. Create topics in kafka  
+* create  
+root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --create --zookeeper 9.111.221.101:2181 --replication-factor 2 --partitions 1 --topic aep  
+Created topic "aep".  
+root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --create --zookeeper 9.111.221.101:2181 --replication-factor 2 --partitions 1 --topic idm  
+Created topic "idm".  
+* list and describe  
+root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --list --zookeeper localhost:2181  
+aep  
+idm  
+root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --describe --zookeeper localhost:2181 --topic aep  
 Topic:aep	PartitionCount:1	ReplicationFactor:2	Configs:
-	Topic: aep	Partition: 0	Leader: 2	Replicas: 2,0	Isr: 2,0
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --describe --zookeeper localhost:2181 --topic idm
+	Topic: aep	Partition: 0	Leader: 2	Replicas: 2,0	Isr: 2,0  
+root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-topics.sh --describe --zookeeper localhost:2181 --topic idm  
 Topic:idm	PartitionCount:1	ReplicationFactor:2	Configs:
-	Topic: idm	Partition: 0	Leader: 0	Replicas: 0,1	Isr: 0,1
-
-
+	Topic: idm	Partition: 0	Leader: 0	Replicas: 0,1	Isr: 0,1  
 6. Test 
-(1) create topic - "forTest"
-root@kvm-014289:/opt/zookeeper/zookeeper-3.4.11/bin# ./kafka-topics.sh --create --zookeeper 9.111.221.101:2181 --replication-factor 2 --partitions 1 --topic forTest
-(2) produce
-./kafka-console-producer.sh --broker-list localhost:9092 --topic forTest
-(3) consume
-./kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic forTest
+* create topic - "forTest"  
+root@kvm-014289:/opt/zookeeper/zookeeper-3.4.11/bin# ./kafka-topics.sh --create --zookeeper 9.111.221.101:2181 --replication-factor 2 --partitions 1 --topic forTest  
+* produce  
+./kafka-console-producer.sh --broker-list localhost:9092 --topic forTest  
+* consume  
+./kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic forTest  
 
-root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-console-producer.sh --broker-list localhost:9092 --topic forTest
->data into topic forTest
->transfer data to kafka test topic
->successfully done.
->quit
->^Croot@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin#
+`root@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-console-producer.sh --broker-list localhost:9092 --topic forTest  `
+`>data into topic forTest`  
+`>transfer data to kafka test topic`  
+`>successfully done.`  
+`>quit`  
+`>^Croot@kvm-014289:/opt/kafka/kafka_2.11-1.0.0/bin#`  
 
+`root@kvm-014290:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic forTest`  
+`data into topic forTest`  
+`transfer data to kafka test topic`  
+`successfully done.`  
+`quit`  
+`^CProcessed a total of 4 messages`  
 
-root@kvm-014290:/opt/kafka/kafka_2.11-1.0.0/bin# ./kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic forTest
-data into topic forTest
-transfer data to kafka test topic
-successfully done.
-quit
-^CProcessed a total of 4 messages
-root@kvm-014290:/opt/kafka/kafka_2.11-1.0.0/bin#
