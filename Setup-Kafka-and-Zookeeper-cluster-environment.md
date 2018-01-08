@@ -34,8 +34,15 @@ vim zoo.cfg
 `#server3`  
 `echo "3" > /opt/zookeeper/zkdata/myid`  
 
-
 Note: zookeeper official website https://zookeeper.apache.org/doc/current/zookeeperAdmin.html
+* start zookeeper  
+cd /opt/zookeeper/zookeeper-3.4.11/bin  
+./zkServer.sh start  
+* check status  
+./zkServer.sh status  
+JMX enabled by default  
+Using config: /opt/zookeeper/zookeeper-3.4.11/bin/../conf/zoo.cfg  
+Mode: follower  
 
 > **Met Issue**: when starting zookeeper, exception:
 > ./zkServer.sh status Error contacting service. It is probably not running. Exceptions in zookeeper.out log:  
