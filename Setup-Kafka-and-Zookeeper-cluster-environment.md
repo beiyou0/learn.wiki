@@ -115,8 +115,7 @@ cd /opt/kafka/kafka_2.11-1.0.0/bin
 root@kvm-014293:/opt/zookeeper/zookeeper-3.4.11/bin# ./zkCli.sh  
 [zk: localhost:2181(CONNECTED) 0] ls /  
 [log_dir_event_notification, isr_change_notification, zookeeper, admin, consumers, cluster, config, latest_producer_id_block, controller, brokers, controller_epoch]  
-[zk: localhost:2181(CONNECTED) 1]  
-[zk: localhost:2181(CONNECTED) 1]  
+
 [zk: localhost:2181(CONNECTED) 1] get /brokers/ids/0  
 {"listener_security_protocol_map":{"PLAINTEXT":"PLAINTEXT"},"endpoints":["PLAINTEXT://kvm-014289:9092"],"jmx_port":-1,"host":"kvm-014289","timestamp":"1515383726634","port":9092,"version":4}  
 cZxid = 0x100000020  
@@ -130,7 +129,7 @@ aclVersion = 0
 ephemeralOwner = 0x100007dac7d0002  
 dataLength = 190  
 numChildren = 0  
-[zk: localhost:2181(CONNECTED) 2]  
+ 
 [zk: localhost:2181(CONNECTED) 2] get /brokers/topics/aep/partitions/0  
 null  
 cZxid = 0x100000038  
@@ -149,7 +148,6 @@ numChildren = 1
 Quitting...
 2018-01-08 15:41:43,123 [myid:] - INFO  [main:ZooKeeper@687] - Session: 0x100007dac7d000a closed  
 2018-01-08 15:41:43,126 [myid:] - INFO  [main-EventThread:ClientCnxn$EventThread@520] - EventThread shut down for session: 0x100007dac7d000a  
-
 
 5. Create topics in kafka  
 * create  
