@@ -1,4 +1,4 @@
-## Setup kafka and zookeeper cluster environment
+## Setup Kafka and Zookeeper cluster environment
 ### Environment
 Ubuntu 14.04 3 Servers on IBM xcloud on openstack  
 9.111.221.101  (10.0.16.88)  
@@ -27,14 +27,10 @@ Note: zookeeper official website https://zookeeper.apache.org/doc/current/zookee
 > _2018-01-05 15:06:37,472 [myid:1] - INFO  [/9.111.221.101:3888:QuorumCnxManager$Listener@773] - Leaving listener_
 > _2018-01-05 15:06:37,473 [myid:1] - ERROR [/9.111.221.101:3888:QuorumCnxManager$Listener@775] - As I'm leaving the listener thread, I won't be able to participate in leader election any longer: /9.111.221.101:3888_
 
-> **Resolution**:  Zookeeper error: Cannot open channel to X at election address
-> https://stackoverflow.com/questions/30940981/zookeeper-error-cannot-open-channel-to-x-at-election-address
-
+> **Resolution**:  [Zookeeper error: Cannot open channel to X at election address](https://stackoverflow.com/questions/30940981/zookeeper-error-cannot-open-channel-to-x-at-election-address)
 
 
 ￼
-
-
 3. Install Kafka
 mkdir /opt/kafka
 cd /opt/kafka
