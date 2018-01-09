@@ -62,7 +62,7 @@ Mode: follower
 > _server.2=192.168.10.10:2888:3888_  
 > _server.3=192.168.2.1:2888:3888_  
 > This change must be performed at the other nodes too.  
-![](https://github.com/beiyou0/images/blob/master/bootstrap-stack.png)
+
 ￼
 3. Install Kafka  
 * define folder structure  
