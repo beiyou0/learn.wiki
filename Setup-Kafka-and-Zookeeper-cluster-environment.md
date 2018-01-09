@@ -70,8 +70,8 @@ mkdir /opt/kafka
 mkdir /opt/kafka/kafkalogs  
 * download kafka
 cd /opt/kafka  
-wget http://mirror.bit.edu.cn/apache/kafka/1.0.0/kafka_2.11-1.0.0.tgz
-tar -xvzf kafka_2.11-1.0.0.tgz  
+wget http://mirror.bit.edu.cn/apache/kafka/1.0.0/kafka_2.11-1.0.0.tgz  
+tar -xvzf kafka_2.11-1.0.0.tgz   
 * modify kafka configuration file  
 cd /opt/kafka/kafka_2.11-1.0.0/config  
 vim server.properties   
