@@ -57,12 +57,7 @@ Mode: follower
 > _2018-01-05 15:06:37,473 [myid:1] - ERROR [/9.111.221.101:3888:QuorumCnxManager$Listener@775] - As I'm leaving the listener thread, I won't be able to participate in leader election any longer: /9.111.221.101:3888_
 
 > **Resolution**:  [Zookeeper error: Cannot open channel to X at election address](https://stackoverflow.com/questions/30940981/zookeeper-error-cannot-open-channel-to-x-at-election-address)  
-> How have defined the ip of the local server in each node? If you have given the public ip, then the listener would have failed to connect to the port. You must specify 0.0.0.0 for the current node  
-> _server.1=0.0.0.0:2888:3888_  
-> _server.2=192.168.10.10:2888:3888_  
-> _server.3=192.168.2.1:2888:3888_  
-> This change must be performed at the other nodes too.  
-
+> ![resolution](https://github.com/beiyou0/images/blob/master/SetupKafkaMetIssue1.png)
 ￼
 3. Install Kafka  
 * define folder structure  
