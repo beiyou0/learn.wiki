@@ -100,16 +100,16 @@ cd /opt/kafka/kafka_2.11-1.0.0/bin
 >         _at kafka.network.Acceptor.openServerSocket(SocketServer.scala:327)_
 
 > **Resolution**:  
-> (1) Leave following parameter uncomment in server.properties file, it will automatically get value - hostname from java class when starting kafka server. 
+> (1) Leave following parameter uncomment in server.properties file, it will automatically get value - hostname from java class when starting kafka server.  
 > `# The address the socket server listens on. It will get the value returned from`  
 > `# java.net.InetAddress.getCanonicalHostName() if not configured.`  
 > `...`  
 > `#listeners=PLAINTEXT://9.111.221.106:9092`  
-> (2) If want to use ip for producers and consumers, can use the following parameter.
-> # Hostname and port the broker will advertise to producers and consumers. If not set,
-> # it uses the value for "listeners" if configured.  Otherwise, it will use the value
-> # returned from java.net.InetAddress.getCanonicalHostName().
-> advertised.listeners=PLAINTEXT://9.111.221.101:9092
+> (2) If want to use ip for producers and consumers, can use the following parameter.  
+> `# Hostname and port the broker will advertise to producers and consumers. If not set,`  
+> `# it uses the value for "listeners" if configured.  Otherwise, it will use the value`  
+> `# returned from java.net.InetAddress.getCanonicalHostName().`  
+> `advertised.listeners=PLAINTEXT://9.111.221.101:9092`  
 
 4. Check Kafka from zookeeper  
 root@kvm-014293:/opt/zookeeper/zookeeper-3.4.11/bin# ./zkCli.sh  
