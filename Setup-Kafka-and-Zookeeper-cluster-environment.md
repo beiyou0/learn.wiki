@@ -1,6 +1,6 @@
 ## Setup Kafka and Zookeeper cluster environment
 ### Environment
-Ubuntu 14.04 3 Servers 
+Ubuntu 14.04 3 Servers  
 9.111.221.101  
 9.111.221.106  
 9.111.215.104  
