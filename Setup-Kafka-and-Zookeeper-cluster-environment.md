@@ -1,9 +1,9 @@
 ## Setup Kafka and Zookeeper cluster environment
 ### Environment
-Ubuntu 14.04 3 Servers on IBM xcloud on openstack  
-9.111.221.101  (10.0.16.88)  
-9.111.221.106  (10.0.16.89)  
-9.111.215.104  (10.0.16.92)  
+Ubuntu 14.04 3 Servers 
+9.111.221.101
+9.111.221.106  
+9.111.215.104
 
 ### Steps  
 1. Install java 7 on ubuntu  
